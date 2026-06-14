@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-06-15T02:13:00Z",
+    "service": "checkout-service",
+    "level": "INFO",
+    "message": "Request processed successfully",
+    "latency_ms": 48,
+    "status_code": 200,
+    "host": "prod-checkout-02"
+  },
+  {
+    "timestamp": "2026-06-15T02:13:30Z",
+    "service": "checkout-service",
+    "level": "INFO",
+    "message": "Request processed successfully",
+    "latency_ms": 51,
+    "status_code": 200,
+    "host": "prod-checkout-02"
+  },
+  {
+    "timestamp": "2026-06-15T02:14:00Z",
+    "service": "db-pool-manager",
+    "level": "WARN",
+    "message": "Connection pool usage high: 45/50 connections in use",
+    "active_connections": 45,
+    "waiting_requests": 12,
+    "host": "prod-db-01"
+  },
+  {
+    "timestamp": "2026-06-15T02:14:20Z",
+    "service": "db-pool-manager",
+    "level": "ERROR",
+    "message": "Connection pool exhausted: 0/50 connections available",
+    "active_connections": 50,
+    "waiting_requests": 143,
+    "host": "prod-db-01"
+  },
+  {
+    "timestamp": "2026-06-15T02:14:33Z",
+    "service": "checkout-service",
+    "level": "ERROR",
+    "message": "Database connection timeout after 30000ms",
+    "latency_ms": 30241,
+    "status_code": 503,
+    "host": "prod-checkout-02"
+  },
+  {
+    "timestamp": "2026-06-15T02:14:35Z",
+    "service": "api-gateway",
+    "level": "WARN",
+    "message": "Upstream timeout from checkout-service",
+    "latency_ms": 31100,
+    "status_code": 504,
+    "host": "prod-gateway-01"
+  },
+  {
+    "timestamp": "2026-06-15T02:14:40Z",
+    "service": "api-gateway",
+    "level": "ERROR",
+    "message": "Circuit breaker OPEN for checkout-service",
+    "latency_ms": 5,
+    "status_code": 503,
+    "host": "prod-gateway-01"
+  },
+  {
+    "timestamp": "2026-06-15T02:14:45Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "Failed to reach checkout-service: connection refused",
+    "latency_ms": 0,
+    "status_code": 502,
+    "host": "prod-payment-01"
+  }
+]
